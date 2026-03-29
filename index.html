@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Earn Money Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060401;
+  --gold:#d4940a;
+  --gold2:#f5c842;
+  --gold3:#ffe085;
+  --amber:#ff8c00;
+}
+
+html,body{
+  height:100%;min-height:100dvh;
+  font-family:'Outfit',sans-serif;
+  background:var(--bg);
+  color:#fff;
+  overflow:hidden;
+}
+
+canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+.scanlines{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.07) 2px,rgba(0,0,0,.07) 4px);
+}
+.grain{
+  position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px;
+}
+.glow-bg{
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 50%,rgba(212,148,10,.07) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 30% at 20% 80%,rgba(255,140,0,.05) 0%,transparent 60%);
+}
+
+.page{
+  position:relative;z-index:10;
+  min-height:100dvh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:1.5rem 1rem;
+  text-align:center;
+}
+
+/* ticker */
+.ticker-bar{
+  display:flex;align-items:center;gap:.5rem;
+  background:rgba(212,148,10,.1);
+  border:1px solid rgba(212,148,10,.22);
+  border-radius:100px;padding:.35rem 1rem;
+  margin-bottom:1.5rem;
+  animation:fadeDown .6s ease both;
+}
+.ticker-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:blink 1s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.ticker-label{font-size:.7rem;color:rgba(255,255,255,.45);letter-spacing:.06em;text-transform:uppercase}
+.ticker-val{font-size:.82rem;font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+
+/* vault */
+.vault-wrap{position:relative;margin-bottom:1.3rem;animation:fadeDown .65s .1s ease both}
+.vault-ring{
+  width:clamp(82px,22vw,108px);height:clamp(82px,22vw,108px);
+  border-radius:50%;
+  border:2px solid rgba(212,148,10,.28);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;animation:ringRotate 12s linear infinite;
+}
+@keyframes ringRotate{to{transform:rotate(360deg)}}
+.vault-ring::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px dashed rgba(212,148,10,.15)}
+.vault-ring::after{content:'';position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(212,148,10,.07)}
+.vault-inner{
+  width:clamp(62px,17vw,82px);height:clamp(62px,17vw,82px);
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(212,148,10,.2),rgba(10,7,0,.92));
+  border:1px solid rgba(212,148,10,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(1.6rem,5vw,2.1rem);
+  animation:innerGlow 2.5s ease-in-out infinite alternate;
+}
+@keyframes innerGlow{
+  from{box-shadow:0 0 12px rgba(212,148,10,.18),inset 0 0 12px rgba(212,148,10,.04)}
+  to  {box-shadow:0 0 30px rgba(212,148,10,.42),inset 0 0 22px rgba(212,148,10,.1)}
+}
+.notch{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--gold2);top:-4px;left:50%;transform:translateX(-50%);box-shadow:0 0 8px var(--gold)}
+
+/* heading */
+.heading-wrap{animation:fadeDown .65s .2s ease both;position:relative}
+h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3rem,13vw,5rem);
+  letter-spacing:.05em;line-height:1;
+  color:#fff;display:inline-block;position:relative;
+}
+h1::before,h1::after{
+  content:attr(data-text);
+  position:absolute;inset:0;
+  font-family:'Bebas Neue',sans-serif;font-size:inherit;letter-spacing:inherit;
+}
+h1::before{color:var(--gold2);animation:glitchT 4.5s infinite;clip-path:polygon(0 0,100% 0,100% 40%,0 40%)}
+h1::after{color:var(--amber);animation:glitchB 4.5s infinite;clip-path:polygon(0 62%,100% 62%,100% 100%,0 100%)}
+@keyframes glitchT{0%,91%,100%{transform:translate(0)}93%{transform:translate(-3px,-2px)}95%{transform:translate(3px,1px)}97%{transform:translate(-2px)}}
+@keyframes glitchB{0%,89%,100%{transform:translate(0)}91%{transform:translate(3px,2px)}94%{transform:translate(-3px,-1px)}98%{transform:translate(2px)}}
+
+.h2-gold{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3rem,13vw,5rem);
+  letter-spacing:.05em;line-height:1;
+  color:var(--gold2);display:inline-block;position:relative;
+  margin-top:-.25rem;
+  animation:fadeDown .65s .25s ease both;
+}
+
+.gold-line{
+  height:2px;width:55%;margin:.7rem auto .85rem;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent);
+  border-radius:4px;
+  animation:fadeDown .65s .3s ease both,linePulse 2s ease-in-out infinite alternate;
+}
+@keyframes linePulse{from{opacity:.45}to{opacity:1}}
+
+.subhead{
+  font-size:clamp(.88rem,3.2vw,1rem);
+  color:rgba(255,255,255,.48);
+  letter-spacing:.02em;
+  margin-bottom:1.7rem;
+  animation:fadeDown .65s .35s ease both;
+}
+.subhead span{color:var(--gold2);font-weight:600}
+
+/* button */
+.btn-wrap{width:min(360px,90vw);animation:fadeDown .65s .45s ease both;position:relative}
+.btn-flare{
+  position:absolute;inset:-22px;z-index:-1;border-radius:24px;
+  background:radial-gradient(ellipse,rgba(212,148,10,.28) 0%,transparent 70%);
+  animation:flarePulse 2.2s ease-in-out infinite alternate;
+}
+@keyframes flarePulse{from{opacity:.35;transform:scale(.88)}to{opacity:1;transform:scale(1.06)}}
+
+.cta-btn{
+  display:flex;align-items:center;justify-content:center;gap:.65rem;
+  width:100%;padding:1.1rem 1.5rem;
+  border-radius:16px;border:none;cursor:pointer;
+  text-decoration:none;-webkit-tap-highlight-color:transparent;
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#a3640a 0%,var(--gold) 40%,var(--gold2) 65%,#c87f0a 100%);
+  color:#0a0600;
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(1rem,4vw,1.12rem);font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;
+  box-shadow:0 0 0 1px rgba(212,148,10,.38),0 8px 38px rgba(212,148,10,.32),inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .15s,box-shadow .15s;
+  animation:btnGlow 2.6s ease-in-out infinite;
+}
+@keyframes btnGlow{
+  0%,100%{box-shadow:0 0 0 1px rgba(212,148,10,.38),0 8px 38px rgba(212,148,10,.32),inset 0 1px 0 rgba(255,255,255,.28)}
+  50%    {box-shadow:0 0 0 1px rgba(212,148,10,.6),0 12px 52px rgba(212,148,10,.52),inset 0 1px 0 rgba(255,255,255,.28)}
+}
+.cta-btn::before{
+  content:'';position:absolute;top:0;left:-100%;width:55%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);
+  animation:shimmer 2.6s ease-in-out infinite;
+}
+@keyframes shimmer{0%{left:-100%}55%,100%{left:160%}}
+.cta-btn:hover{transform:translateY(-3px) scale(1.02)}
+.cta-btn:active{transform:scale(.97)}
+.btn-icon{font-size:1.3rem;animation:wiggle 1.8s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.btn-arrow{transition:transform .2s;margin-left:.1rem}
+.cta-btn:hover .btn-arrow{transform:translateX(5px)}
+
+/* tagline */
+.tagline{
+  margin-top:1.2rem;
+  display:flex;align-items:center;justify-content:center;gap:.45rem;
+  font-size:clamp(.72rem,2.4vw,.82rem);
+  color:rgba(255,255,255,.35);
+  letter-spacing:.07em;text-transform:uppercase;
+  animation:fadeDown .65s .55s ease both;
+}
+.tagline b{color:var(--gold);font-weight:700}
+
+/* pills */
+.pills{
+  display:flex;gap:.5rem;margin-top:1.4rem;flex-wrap:wrap;justify-content:center;
+  animation:fadeDown .65s .65s ease both;
+}
+.pill{
+  display:flex;align-items:center;gap:.3rem;
+  padding:.28rem .7rem;border-radius:100px;
+  border:1px solid rgba(212,148,10,.18);
+  background:rgba(212,148,10,.05);
+  font-size:.68rem;color:rgba(255,255,255,.4);letter-spacing:.04em;
+}
+.pill-dot{width:5px;height:5px;border-radius:50%;background:var(--gold2);box-shadow:0 0 5px var(--gold2)}
+
+/* flash */
+.flash{position:fixed;inset:0;z-index:999;background:radial-gradient(ellipse,rgba(255,220,80,.22) 0%,transparent 70%);pointer-events:none;opacity:0}
+.flash.go{animation:flashAnim .5s ease forwards}
+@keyframes flashAnim{0%{opacity:1}100%{opacity:0}}
+
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+<div class="glow-bg"></div>
+<div class="scanlines"></div>
+<div class="grain"></div>
+<div class="flash" id="flash"></div>
+
+<div class="page">
+
+  <div class="ticker-bar">
+    <div class="ticker-dot"></div>
+    <span class="ticker-label">Earned today &nbsp;</span>
+    <span class="ticker-val" id="ticker">$0.00</span>
+  </div>
+
+  <div class="vault-wrap">
+    <div class="vault-ring">
+      <div class="vault-inner" id="vault">🏦</div>
+      <div class="notch"></div>
+    </div>
+  </div>
+
+  <div class="heading-wrap">
+    <h1 data-text="EARN MONEY">EARN MONEY</h1>
+  </div>
+  <div class="h2-gold">ONLINE</div>
+
+  <div class="gold-line"></div>
+  <p class="subhead">Click below and <span>unlock your earnings</span> — it's free.</p>
+
+  <div class="btn-wrap">
+    <div class="btn-flare"></div>
+    <a class="cta-btn" href="https://omg10.com/4/10803082" id="ctaBtn" target="_blank" rel="noopener">
+      <span class="btn-icon">💰</span>
+      Start Earning Now
+      <span class="btn-arrow">→</span>
+    </a>
+  </div>
+
+  <div class="tagline">⚡ <b>More clicks = More money</b> ⚡</div>
+
+  <div class="pills">
+    <div class="pill"><div class="pill-dot"></div>10K+ Users</div>
+    <div class="pill"><div class="pill-dot"></div>Free to Join</div>
+    <div class="pill"><div class="pill-dot"></div>Instant Access</div>
+  </div>
+
+</div>
+
+<script>
+// ── Gold coin canvas rain ──
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W, H, coins = [];
+
+function resize(){
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const EMOJIS = ['💰','🪙','💵','💸','✨','⭐'];
+
+class Coin {
+  constructor(){ this.reset(true); }
+  reset(init=false){
+    this.x = Math.random() * W;
+    this.y = init ? Math.random() * H * 2 - H : -60;
+    this.size = 13 + Math.random() * 16;
+    this.speed = .35 + Math.random() * .75;
+    this.rot = Math.random() * Math.PI * 2;
+    this.rotSpeed = (Math.random() - .5) * .038;
+    this.alpha = .08 + Math.random() * .3;
+    this.sway = (Math.random() - .5) * 1.1;
+    this.em = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+  }
+  update(){
+    this.y += this.speed;
+    this.x += this.sway * .25;
+    this.rot += this.rotSpeed;
+    if(this.y > H + 80) this.reset();
+  }
+  draw(){
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.rot);
+    ctx.font = this.size + 'px serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(this.em, 0, 0);
+    ctx.restore();
+  }
+}
+
+for(let i = 0; i < 28; i++) coins.push(new Coin());
+
+(function loop(){
+  ctx.clearRect(0, 0, W, H);
+  coins.forEach(c => { c.update(); c.draw(); });
+  requestAnimationFrame(loop);
+})();
+
+// ── Live ticker ──
+const ticker = document.getElementById('ticker');
+let earned = 3241.17 + Math.random() * 300;
+function bump(){
+  earned += Math.random() * 1.3;
+  ticker.textContent = '$' + earned.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  setTimeout(bump, 500 + Math.random() * 1000);
+}
+bump();
+
+// ── Vault emoji cycle ──
+const vault = document.getElementById('vault');
+const vaultEmojis = ['🏦','💰','🔐','🤑','💎','🏆'];
+let vi = 0;
+setInterval(() => {
+  vi = (vi + 1) % vaultEmojis.length;
+  vault.textContent = vaultEmojis[vi];
+}, 2000);
+
+// ── Flash on click ──
+document.getElementById('ctaBtn').addEventListener('click', () => {
+  const f = document.getElementById('flash');
+  f.classList.remove('go');
+  void f.offsetWidth;
+  f.classList.add('go');
+});
+</script>
+</body>
+</html>
